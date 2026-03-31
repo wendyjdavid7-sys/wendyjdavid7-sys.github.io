@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wendy J David - Graphic & UI/UX Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1B5E3F;
+            --primary-dark: #0F3D25;
+            --primary-light: #2D8659;
+            --secondary: #0D2E1A;
+            --accent: #3BA86F;
+            --light-bg: #F0F8F3;
+            --cream: #FFFBF0;
+            --text-dark: #0D2E1A;
+            --text-light: #2D5A3D;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--cream);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--secondary);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(27, 94, 63, 0.15);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary-light);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1B5E3F 0%, #2D8659 50%, #0F3D25 100%);
+            color: var(--white);
+            padding: 120px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            opacity: 0.98;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: var(--light-bg);
+            color: var(--secondary);
+        }
+
+        .btn-primary:hover {
+            background: var(--cream);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(27, 94, 63, 0.25);
+        }
+
+        /* Sections */
+        section {
+            padding: 90px 20px;
+        }
+
+        h2 {
+            font-size: 42px;
+            margin-bottom: 60px;
+            text-align: center;
+            color: var(--secondary);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--light-bg);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            line-height: 1.9;
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+
+        .skills h3 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--primary-dark);
+        }
+
+        .skills ul {
+            list-style: none;
+        }
+
+        .skills li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .skills li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background: var(--white);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+        }
+
+        .portfolio-item {
+            background: var(--white);
+            border: 1px solid #D4E8DC;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(27, 94, 63, 0.08);
+        }
+
+        .portfolio-item:hover {
+            box-shadow: 0 12px 30px rgba(27, 94, 63, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            font-weight: bold;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            padding: 20px;
+        }
+
+        .project-image img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .project-caresprout {
+            background: linear-gradient(135deg, #1B5E3F 0%, #2D8659 100%);
+        }
+
+        .project-syllas {
+            background: linear-gradient(135deg, #2D8659 0%, #1B5E3F 100%);
+        }
+
+        .project-content {
+            padding: 45px;
+        }
+
+        .project-content h3 {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+
+        .project-type {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .project-description {
+            color: var(--text-light);
+            margin-bottom: 28px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .project-highlights {
+            background: var(--light-bg);
+            padding: 25px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .project-highlights strong {
+            display: block;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+            font-size: 16px;
+        }
+
+        .project-highlights ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .project-highlights li {
+            padding: 10px 0;
+            padding-left: 28px;
+            position: relative;
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .project-highlights li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .project-outcome {
+            color: var(--text-dark);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #1B5E3F 0%, #2D8659 50%, #0F3D25 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: var(--white);
+        }
+
+        .contact > .container > p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.98;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            padding: 25px;
+        }
+
+        .contact-item strong {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .contact-item a {
+            color: var(--light-bg);
+            text-decoration: none;
+            font-weight: 600;
+            word-break: break-all;
+            transition: opacity 0.3s;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.8;
+        }
+
+        .contact-item p {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            text-align: center;
+            padding: 35px 20px;
+            border-top: 3px solid var(--primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 20px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            h2 {
+                font-size: 32px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .project-image {
+                height: 220px;
+                font-size: 60px;
+            }
+
+            .project-content {
+                padding: 30px;
+            }
+
+            .project-content h3 {
+                font-size: 24px;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#home" class="logo">Wendy J David</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Graphic & UI/UX Designer</h1>
+            <p>Creating user-centered digital experiences through research, strategy, and thoughtful design.</p>
+            <a href="#work" class="btn btn-primary">View My Work</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Who I Am</h3>
+                    <p>I'm a graphic and UI/UX designer based in Nairobi, Kenya. I specialize in creating intuitive, visually compelling digital products that solve real problems. My approach combines user research, strategic thinking, and thoughtful design to deliver solutions that matter.</p>
+                </div>
+                <div class="skills">
+                    <h3>My Skills</h3>
+                    <ul>
+                        <li>User Research & Analysis</li>
+                        <li>UI/UX Design</li>
+                        <li>Branding & Visual Identity</li>
+                        <li>Graphic Design</li>
+                        <li>Design Systems</li>
+                        <li>User Testing & Validation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="work" class="portfolio">
+        <div class="container">
+            <h2>Featured Work</h2>
+            <div class="portfolio-grid">
+                
+                <!-- Project 1: CareSprout -->
+                <div class="portfolio-item">
+                    <div class="project-image project-caresprout">
+                        <img src="caresprout.png" alt="CareSprout App">
+                    </div>
+                    <div class="project-content">
+                        <h3>CareSprout</h3>
+                        <p class="project-type">User Research • Brand Identity • Visual Design</p>
+                        <p class="project-description">
+                            A mobile app designed to help parents and caregivers track child vaccinations, developmental milestones, and overall well-being. Provides reminders for upcoming vaccines, health tips, and nearby clinics.
+                        </p>
+                        <div class="project-highlights">
+                            <strong>What I Did:</strong>
+                            <ul>
+                                <li>Conducted user research with parents and healthcare providers</li>
+                                <li>Developed visual identity and color palette</li>
+                                <li>Created brand guidelines for consistency</li>
+                                <li>Defined user flows and information architecture</li>
+                            </ul>
+                        </div>
+                        <p class="project-outcome"><strong>Outcome:</strong> Comprehensive design proposal and brand identity ready for development. The research informed a user-centered approach that prioritizes accessibility and ease of use for all family types.</p>
+                    </div>
+                </div>
+
+                <!-- Project 2: Syllas -->
+                <div class="portfolio-item">
+                    <div class="project-image project-syllas">
+                        <img src="syllas.png" alt="Syllas Education Platform">
+                    </div>
+                    <div class="project-content">
+                        <h3>Syllas - Education Platform</h3>
+                        <p class="project-type">UI Design • Design Systems • Material Design 3</p>
+                        <p class="project-description">
+                            A comprehensive online learning platform built with Material Design 3. Features include course management, progress tracking, assignment management, and an intuitive student dashboard.
+                        </p>
+                        <div class="project-highlights">
+                            <strong>What I Did:</strong>
+                            <ul>
+                                <li>Applied Material Design 3 framework with custom color palette (#004AAD)</li>
+                                <li>Designed 5+ key user interface screens (onboarding, dashboard, course detail, assignments)</li>
+                                <li>Created interactive components (progress indicators, filters, form validation)</li>
+                                <li>Ensured WCAG AAA accessibility standards (15.3:1 contrast ratio)</li>
+                                <li>Implemented 8dp spacing grid for consistency across all screens</li>
+                            </ul>
+                        </div>
+                        <p class="project-outcome"><strong>Design Highlights:</strong> Deep blue color scheme chosen for professional, academic feel. Custom Material Design 3 implementation with thoughtful interactions like progress dots, color-coded lesson status (green=done, blue=current, gray=locked), and expandable cards for better UX.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Let's Connect</h2>
+            <p>I'm interested in new projects and opportunities. Feel free to reach out.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    <a href="mailto:wendyjdavid7@gmail.com">wendyjdavid7@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <strong>Location</strong>
+                    <p>Nairobi, Kenya</p>
+                </div>
+                <div class="contact-item">
+                    <strong>LinkedIn</strong>
+                    <a href="https://www.linkedin.com/in/wendyjdavid/" target="_blank">View Profile</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Wendy J David. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
